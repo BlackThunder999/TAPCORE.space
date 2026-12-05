@@ -1,261 +1,173 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAPCORE — Метки NFC с мемными наклейками</title>
-  <style>
-    :root {
-      --bg: #0b0c10;
-      --panel: #13151c;
-      --panel-2: #1a1d27;
-      --border: #262a38;
-      --text: #eef0f6;
-      --muted: #8b92a8;
-      --accent: #6c5ce7;
-      --accent-hover: #7d6ff0;
-      --green: #00d285;
-      --radius: 14px;
-      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+        .calculator {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+        .display {
+            width: 100%;
+            height: 60px;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            text-align: right;
+            padding: 10px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 5px;
+            background-color: #222;
+            color: #fff;
+        }
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-    }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        button {
+            height: 50px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #444;
+            color: #fff;
+            transition: background-color 0.2s;
+        }
 
-    .logo-badge {
-      background: linear-gradient(135deg, #6c5ce7, #00d285);
-      color: #fff;
-      font-weight: 900;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 15px;
-      letter-spacing: 0.5px;
-    }
+        button:hover {
+            background-color: #555;
+        }
 
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-    }
+        .operator {
+            background-color: #ff9500;
+        }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 32px 20px;
-      width: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
+        .operator:hover {
+            background-color: #ffaa33;
+        }
 
-    .hero {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+        .equals {
+            background-color: #28a745;
+            grid-column: span 2;
+        }
 
-    .hero h1 {
-      font-size: 28px;
-      line-height: 1.2;
-    }
+        .equals:hover {
+            background-color: #34ce57;
+        }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.5;
-    }
+        .clear {
+            background-color: #dc3545;
+        }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .card h3 {
-      font-size: 18px;
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    /* Блок FAQ */
-    .faq-section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .faq-section h2 {
-      font-size: 20px;
-    }
-
-    .faq-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .faq-question {
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    .faq-answer {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      transition: 0.15s ease;
-      display: inline-block;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      background: var(--panel);
-    }
-  </style>
+        .clear:hover {
+            background-color: #e4606d;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="logo-badge">TAPCORE</div>
-      <div class="brand-title">Метки NFC</div>
+    <div class="calculator">
+        <input type="text" class="display" id="display" readonly>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">*</button>
+
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="equals" onclick="calculate()">=</button>
+
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+        </div>
     </div>
-    <a href="https://www.avito.ru/stavropol/kollektsionirovanie/nfc_metka_1_core_s_ramdomnymi_mem_kartinkami_8546519380" target="_blank" class="btn" style="padding: 8px 14px; font-size: 13px;">Открыть на Авито →</a>
-  </header>
 
-  <div class="container">
-    <div class="hero">
-      <h1>Кастомные NFC-метки с мемными наклейками ⚡</h1>
-      <p>
-        Приложи к телефону — и запусти пранк, музыку, секретную ссылку или крутой веб-прикол. 
-        Каждая метка идёт в защитном пакетике с уникальным дизайном[span_0](start_span)[span_0](end_span).
-      </p>
-    </div>
+    <script>
+        const display = document.getElementById('display');
 
-    <div class="product-grid">
-      <div class="card">
-        <img src="image_6093ba.jpg" alt="NFC Метка Core" />
-        <h3>NFC Метка 1 Core с рандомными мем-картинками</h3>
-        <p>Метка в прозрачном пакетике с мемным стикером[span_1](start_span)[span_1](end_span). Зашивай любые ссылки, контакты или розыгрыши.</p>
-        <div class="price">По договорной</div>
-        <a href="https://www.avito.ru/stavropol/kollektsionirovanie/nfc_metka_1_core_s_ramdomnymi_mem_kartinkami_8546519380" target="_blank" class="btn">Купить на Авито</a>
-      </div>
-    </div>
+        function appendNumber(num) {
+            display.value += num;
+        }
 
-    <!-- Блок FAQ -->
-    <div class="faq-section">
-      <h2>❓ Частые вопросы (FAQ)</h2>
-      
-      <div class="faq-item">
-        <div class="faq-question">Как эта метка работает?</div>
-        <div class="faq-answer">Внутрь зашит чип NFC. Прикладываешь смартфон с включенным NFC (и разблокированным экраном) — и на нём открывается ссылка, сайт, музыка или пранк, который ты туда записал.</div>
-      </div>
+        function appendOperator(op) {
+            const lastChar = display.value.slice(-1);
+            if (lastChar === '' || '+-*/'.includes(lastChar)) {
+                if (lastChar !== '') {
+                    display.value = display.value.slice(0, -1);
+                }
+            }
+            display.value += op;
+        }
 
-      <div class="faq-item">
-        <div class="faq-question">Как записать свою ссылку на метку?</div>
-        <div class="faq-answer">Скачай любое бесплатное приложение для записи NFC (например, «NFC Tools» на iOS или Android), выбери пункт «Записать запись» (Add a record), вставь свою ссылку и приложи метку к телефону на пару секунд. Готово!</div>
-      </div>
+        function clearDisplay() {
+            display.value = '';
+        }
 
-      <div class="faq-item">
-        <div class="faq-question">На каких телефонах работает?</div>
-        <div class="faq-answer">На всех современных смартфонах (iPhone и Android), у которых есть модуль NFC (сейчас он есть почти на каждом телефоне).</div>
-      </div>
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
 
-      <div class="faq-item">
-        <div class="faq-question">Как забрать заказ?</div>
-        <div class="faq-answer">Оформляем через Авито Доставку в любой город или при личной встрече. Все детали можно обсудить в чате на Авито.</div>
-      </div>
-    </div>
-  </div>
+        function calculate() {
+            try {
+                // Используем Function для безопасного вычисления выражения
+                // В реальном приложении лучше использовать парсер выражений
+                const result = Function('"use strict"; return (' + display.value + ')')();
+                if (result !== undefined && !isNaN(result)) {
+                    display.value = result;
+                } else {
+                    display.value = 'Ошибка';
+                }
+            } catch (e) {
+                display.value = 'Ошибка';
+            }
+        }
 
-  <footer>
-    © 2026 TAPCORE. Все права защищены.
-  </footer>
+        // Поддержка клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') {
+                appendNumber(e.key);
+            } else if (['+', '-', '*', '/'].includes(e.key)) {
+                appendOperator(e.key);
+            } else if (e.key === 'Enter') {
+                calculate();
+            } else if (e.key === 'Backspace') {
+                deleteLast();
+            } else if (e.key === 'Escape') {
+                clearDisplay();
+            }
+        });
+    </script>
 
 </body>
 </html>

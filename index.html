@@ -1,702 +1,341 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PepeMarket 🐸</title>
-    <style>
-        :root {
-            --bg-color: #2b2d2f;
-            --panel-bg: #383b3e;
-            --text-color: #e0e0e0;
-            --accent-green: #4caf50;
-            --accent-green-hover: #45a049;
-            --border-color: #555;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SozaiMake — приложения для стиля ПК</title>
+<style>
+  :root{
+    --bg:#070a12; --card:#0e1422; --line:#1c2538;
+    --txt:#e8eefc; --dim:#8b9bb8; --acc:#4ea8ff; --acc2:#8b6cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+    background:var(--bg); color:var(--txt); overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+      background:rgba(7,10,18,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.4px}
+  .logo b{color:var(--acc)}
+  .logo .dot{width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
+    display:grid;place-items:center;font-size:14px}
+  .nav-links{display:flex;gap:28px;font-size:14.5px}
+  .nav-links a{color:var(--dim);text-decoration:none;transition:.2s}
+  .nav-links a:hover{color:var(--txt)}
+  .btn{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.2s}
+  .btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--acc)}
+  .btn-g{border-color:var(--line);color:var(--txt)}
+  .btn-g:hover{border-color:var(--acc);color:var(--acc)}
 
-        header {
-            background-color: var(--panel-bg);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--accent-green);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  /* HERO */
+  header{padding:110px 0 90px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;
+    border:1px solid var(--line);background:rgba(78,168,255,.07);
+    font-size:13px;color:var(--dim);margin-bottom:26px}
+  .pill .live{width:7px;height:7px;border-radius:50%;background:#38e07b;
+    box-shadow:0 0 0 0 #38e07b;animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(56,224,123,0)}100%{box-shadow:0 0 0 0 rgba(56,224,123,0)}}
+  h1{font-size:clamp(38px,7vw,74px);line-height:1.04;letter-spacing:-2.5px;font-weight:850}
+  h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:620px;margin:26px auto 40px;color:var(--dim);font-size:18px;line-height:1.6}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta .btn{padding:15px 30px;font-size:15.5px}
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--accent-green);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:110px}
+  .stat{background:var(--card);padding:28px 20px;text-align:center}
+  .stat b{display:block;font-size:30px;letter-spacing:-1px;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat small{color:var(--dim);font-size:13px}
 
-        nav {
-            display: flex;
-            gap: 15px;
-        }
+  /* SECTION */
+  section{padding:0 0 110px}
+  .head{text-align:center;margin-bottom:54px}
+  .head h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1.4px;margin-bottom:14px}
+  .head p{color:var(--dim);max-width:520px;margin:0 auto;font-size:16px}
 
-        nav button {
-            background: none;
-            border: none;
-            color: var(--text-color);
-            font-size: 16px;
-            cursor: pointer;
-            padding: 8px 12px;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
+  /* WIDGETS GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px;transition:.28s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;opacity:0;transition:.28s;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(78,168,255,.10),transparent 60%)}
+  .card:hover{border-color:#2a3category;transform:translateY(-4px)}
+  .card:hover{border-color:#2b3a55}
+  .card:hover::before{opacity:1}
+  .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    font-size:20px;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(78,168,255,.16),rgba(139,108,255,.16));
+    border:1px solid var(--line)}
+  .card h3{font-size:17.5px;margin-bottom:9px;letter-spacing:-.3px}
+  .card p{color:var(--dim);font-size:14.5px;line-height:1.6}
+  .tag{display:inline-block;margin-top:16px;padding:4px 11px;border-radius:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    background:rgba(78,168,255,.12);color:var(--acc)}
 
-        nav button:hover, nav button.active {
-            background-color: var(--accent-green);
-            color: white;
-        }
+  /* SNOWFLAKE SHOWCASE */
+  .showcase{background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .showcase h3{font-size:30px;letter-spacing:-1px;margin-bottom:16px}
+  .showcase p{color:var(--dim);line-height:1.65;font-size:15.5px;margin-bottom:22px}
+  .feat{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .feat .ck{flex:0 0 22px;height:22px;border-radius:6px;display:grid;place-items:center;
+    background:rgba(78,168,255,.15);color:var(--acc);font-size:12px;margin-top:1px}
+  .feat div{font-size:14.5px;line-height:1.5}
+  .feat div b{display:block;margin-bottom:2px}
+  .feat div span{color:var(--dim)}
+  .demo{position:relative;height:280px;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:#050810}
+  #snowDemo{width:100%;height:100%;display:block}
+  .demo-label{position:absolute;left:14px;bottom:14px;font-size:12px;color:var(--dim);
+    background:rgba(7,10,18,.8);padding:5px 11px;border-radius:8px;border:1px solid var(--line)}
 
-        .user-info {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            font-weight: bold;
-        }
+  /* CTA BOX */
+  .ctabox{text-align:center;background:linear-gradient(135deg,rgba(78,168,255,.10),rgba(139,108,255,.10));
+    border:1px solid var(--line);border-radius:22px;padding:64px 32px}
+  .ctabox h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-1.2px;margin-bottom:14px}
+  .ctabox p{color:var(--dim);margin-bottom:30px;font-size:16px}
 
-        main {
-            flex: 1;
-            padding: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            box-sizing: border-box;
-        }
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:14px}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot-in a{color:var(--dim);text-decoration:none;margin-left:22px;transition:.2s}
+  .foot-in a:hover{color:var(--txt)}
 
-        .page { display: none; }
-        .page.active { display: block; }
-
-        /* Стили для товаров */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .product-card {
-            background-color: var(--panel-bg);
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-green);
-        }
-
-        .product-img {
-            width: 100%;
-            height: 200px;
-            object-fit: contain; /* Чтобы картинки не обрезались */
-            border-radius: 8px;
-            background-color: #222;
-            margin-bottom: 10px;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-
-        .product-title {
-            font-size: 16px;
-            margin: 10px 0;
-            flex: 1;
-            font-weight: bold;
-        }
-
-        .product-price {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--accent-green);
-            margin-bottom: 15px;
-        }
-
-        .btn {
-            background-color: var(--accent-green);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%;
-            transition: 0.3s;
-        }
-
-        .btn:hover { background-color: var(--accent-green-hover); }
-        .btn-secondary { background-color: #555; }
-        .btn-secondary:hover { background-color: #666; }
-
-        /* Формы и инпуты */
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            box-sizing: border-box;
-        }
-
-        .card-panel {
-            background-color: var(--panel-bg);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        /* Заказы */
-        .order-item {
-            background-color: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 12px;
-            font-weight: bold;
-            background-color: #ff9800;
-            color: #fff;
-        }
-
-        .status-badge.completed { background-color: var(--accent-green); }
-
-        .tab-content { display: none; margin-top: 20px; }
-        .tab-content.active { display: block; }
-
-        .tabs { display: flex; gap: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-        .tabs button { background: none; border: none; color: #aaa; cursor: pointer; font-size: 16px; padding: 5px; }
-        .tabs button.active { color: var(--accent-green); border-bottom: 2px solid var(--accent-green); font-weight: bold; }
-
-        .card-designs { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-        .card-design { width: 120px; height: 70px; border-radius: 8px; cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 12px; text-align: center; padding: 5px; box-sizing: border-box;}
-        .card-design.selected { border-color: var(--accent-green); transform: scale(1.05); }
-        .design-1 { background: linear-gradient(45deg, #2b2d2f, #4caf50); }
-        .design-2 { background: linear-gradient(45deg, #1a1a1a, #00bcd4); }
-        .design-3 { background: linear-gradient(45deg, #4caf50, #8bc34a); }
-
-        .modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
-        }
-        .modal-content { background: var(--panel-bg); padding: 30px; border-radius: 10px; max-width: 500px; width: 90%; border: 1px solid var(--accent-green);}
-    </style>
+  @media(max-width:900px){
+    .showcase{grid-template-columns:1fr;padding:30px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    header{padding:70px 0 60px}
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="logo" onclick="navTo('shop')">🐸 PepeMarket</div>
-        <nav>
-            <button onclick="navTo('shop')" id="nav-shop" class="active">Магазин</button>
-            <button onclick="navTo('orders')" id="nav-orders">Заказы</button>
-            <button onclick="navTo('bank')" id="nav-bank">PepeБанк</button>
-            <button onclick="navTo('resell')" id="nav-resell">PepeРесейл</button>
-        </nav>
-        <div class="user-info" id="user-header">
-            <span id="balance-display">0 ₽</span>
-            <span id="username-display" style="cursor:pointer; color: var(--accent-green);" onclick="openAuth()">Войти</span>
-        </div>
-    </header>
+<canvas id="snow"></canvas>
 
-    <main>
-        <!-- МАГАЗИН -->
-        <div id="page-shop" class="page active">
-            <h1>Товары 🐸</h1>
-            <div class="products-grid" id="product-list"></div>
-        </div>
-
-        <!-- ЗАКАЗЫ -->
-        <div id="page-orders" class="page">
-            <h1>Мои заказы 📦</h1>
-            <div id="orders-list"></div>
-        </div>
-
-        <!-- PEPEБАНК -->
-        <div id="page-bank" class="page">
-            <h1>PepeБанк 🏦</h1>
-            
-            <div id="bank-no-card">
-                <div class="card-panel">
-                    <h2>Оформите карту PepeБанк</h2>
-                    <p>Получите скидку 5% на все заказы и удобное управление балансом!</p>
-                    <button class="btn" style="width: auto;" onclick="createBankCard()">Оформить карту</button>
-                </div>
-            </div>
-
-            <div id="bank-has-card" style="display: none;">
-                <div class="tabs">
-                    <button onclick="switchBankTab('manage')" class="active" id="tab-btn-manage">Управление</button>
-                    <button onclick="switchBankTab('deposit')" id="tab-btn-deposit">Вклады</button>
-                    <button onclick="switchBankTab('design')" id="tab-btn-design">Дизайн</button>
-                </div>
-
-                <div id="bank-tab-manage" class="tab-content active">
-                    <div class="card-panel">
-                        <h3>Баланс карты: <span id="bank-balance">0</span> ₽</h3>
-                        <p>Установите пароль на карту:</p>
-                        <input type="password" id="card-password" placeholder="****">
-                        <button class="btn" style="width: auto;" onclick="saveCardPassword()">Сохранить пароль</button>
-                    </div>
-                    <div class="card-panel">
-                        <h3>Пополнение счета (с выдуманной карты)</h3>
-                        <input type="number" id="deposit-amount" placeholder="Сумма пополнения">
-                        <input type="text" id="fake-card-number" placeholder="Номер карты (16 цифр)" maxlength="16">
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" id="fake-card-date" placeholder="ММ/ГГ" maxlength="5">
-                            <input type="text" id="fake-card-cvc" placeholder="CVC" maxlength="3">
-                        </div>
-                        <button class="btn" style="width: auto;" onclick="depositMoney()">Пополнить</button>
-                    </div>
-                </div>
-
-                <div id="bank-tab-deposit" class="tab-content">
-                    <div class="card-panel">
-                        <h3>Вклады (10 минут)</h3>
-                        <p>Вложите деньги и получите +10% через 10 минут реального времени.</p>
-                        <input type="number" id="invest-amount" placeholder="Сумма вклада">
-                        <button class="btn" style="width: auto;" onclick="makeDeposit()">Сделать вклад</button>
-                        <div id="active-deposits" style="margin-top: 20px;"></div>
-                    </div>
-                </div>
-
-                <div id="bank-tab-design" class="tab-content">
-                    <div class="card-panel">
-                        <h3>Выберите дизайн карты</h3>
-                        <div class="card-designs">
-                            <div class="card-design design-1" onclick="selectDesign('design-1')">Pepe Classic</div>
-                            <div class="card-design design-2" onclick="selectDesign('design-2')">Dark Pepe</div>
-                            <div class="card-design design-3" onclick="selectDesign('design-3')">Green Pepe</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- PEPEРЕСЕЙЛ -->
-        <div id="page-resell" class="page">
-            <h1>PepeРесейл ♻️</h1>
-            <div class="card-panel">
-                <h3>Продать товар с маркетплейса</h3>
-                <p>Введите ID полученного заказа, чтобы выставить его на продажу.</p>
-                <input type="text" id="resell-order-id" placeholder="ID заказа (например ORD-12345)">
-                <input type="number" id="resell-price" placeholder="Цена продажи">
-                <button class="btn" style="width: auto;" onclick="resellItem()">Выставить на продажу</button>
-            </div>
-        </div>
-    </main>
-
-    <!-- Модалка авторизации -->
-    <div id="auth-modal" class="modal">
-        <div class="modal-content">
-            <h2>Вход в аккаунт 🐸</h2>
-            <p>Для оформления карты и заказов нужен аккаунт (введите любое имя).</p>
-            <input type="text" id="auth-username" placeholder="Ваше имя">
-            <button class="btn" onclick="login()">Войти</button>
-        </div>
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo"><span class="dot">❄</span>Sozai<b>Make</b></div>
+    <div class="nav-links">
+      <a href="#widgets">Виджеты</a>
+      <a href="#snowflake">Snowflake</a>
+      <a href="#about">О нас</a>
     </div>
+    <a href="#cta" class="btn btn-p">Скачать</a>
+  </div>
+</nav>
 
-    <!-- Модалка оформления заказа -->
-    <div id="checkout-modal" class="modal">
-        <div class="modal-content">
-            <h2>Оформление заказа</h2>
-            <p id="checkout-product-name" style="font-weight:bold; font-size: 18px;"></p>
-            <p style="font-size: 20px; font-weight: bold; color: var(--accent-green);" id="checkout-price"></p>
-            
-            <input type="text" id="checkout-address" placeholder="Адрес доставки (Город, улица, дом, квартира)">
-            
-            <h3>Способ оплаты:</h3>
-            <select id="payment-method" onchange="togglePaymentFields()">
-                <option value="balance">Баланс сайта</option>
-                <option value="bank">PepeБанк (со скидкой 5%)</option>
-                <option value="fake_card">Банковская карта (внешняя)</option>
-            </select>
+<header class="wrap">
+  <div class="pill"><span class="live"></span>Версия 2.0 — уже доступна</div>
+  <h1>Приложения, которые<br>делают <span>ПК живым</span></h1>
+  <p class="sub">SozaiMake — студия десктопных приложений для Windows. Виджеты, живые обои, эффекты рабочего стола. Всё быстро, красиво и без лагов.</p>
+  <div class="cta">
+    <a href="#cta" class="btn btn-p">Скачать бесплатно</a>
+    <a href="#snowflake" class="btn btn-g">Смотреть Snowflake</a>
+  </div>
+</header>
 
-            <div id="fake-card-payment-fields" style="display: none;">
-                <input type="text" id="pay-card-num" placeholder="Номер карты">
-                <input type="text" id="pay-card-date" placeholder="ММ/ГГ">
-                <input type="text" id="pay-card-cvc" placeholder="CVC">
-            </div>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>120K+</b><small>Установок</small></div>
+    <div class="stat"><b>4.9★</b><small>Средняя оценка</small></div>
+    <div class="stat"><b>&lt;1%</b><small>Нагрузка на CPU</small></div>
+    <div class="stat"><b>12</b><small>Приложений в линейке</small></div>
+  </div>
+</div>
 
-            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button class="btn" onclick="confirmOrder()">Оплатить и заказать</button>
-                <button class="btn btn-secondary" onclick="closeModal('checkout-modal')">Отмена</button>
-            </div>
-        </div>
+<section id="widgets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Виджеты для рабочего стола</h2>
+      <p>Ставишь на стол — и он оживает. Перетаскивай, настраивай, наслаждайся.</p>
     </div>
+    <div class="grid">
+      <div class="card"><div class="ic">🕐</div><h3>Часы и дата</h3><p>Минималистичные и футуристичные циферблаты с плавной анимацией секундной стрелки.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">🌡️</div><h3>Монитор системы</h3><p>CPU, GPU, RAM, температура — в реальном времени, с графиками и без лишних цифр.</p><span class="tag">Pro</span></div>
+      <div class="card"><div class="ic">🎵</div><h3>Медиа-плеер</h3><p>Spotify, Яндекс Музыка и локальные файлы. Обложка, прогресс, управление с рабочего стола.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">📅</div><h3>Календарь</h3><p>События, дедлайны и напоминания в аккуратном виджете, который не мешает.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">⏱️</div><h3>Помодоро-таймер</h3><p>Фокус-режим с плавным таймером и звуковым сигналом. Работает поверх всех окон.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">⚡</div><h3>Лаунчер</h3><p>Быстрый доступ к программам и папкам. Сетка иконок с поиском по клавише.</p><span class="tag">Beta</span></div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // --- ДАННЫЕ ТОВАРОВ (ИЗ ВАШЕГО РЕПОЗИТОРИЯ) ---
-        const products = [
-            { id: 1, name: "Крутая молодежная кофта", price: 4500, img: "./IMG_3932.jpeg" },
-            { id: 2, name: "Очки", price: 3500, img: "./IMG_3933.jpeg" },
-            { id: 3, name: "Тапочки для фанатов Албании", price: 1500, img: "./IMG_3931.jpeg" },
-            { id: 4, name: "ZTN зипка", price: 12000, img: "./IMG_3930.jpeg" },
-            { id: 5, name: "Удобный интерьер (Кресло Сербия)", price: 35000, img: "./IMG_3929.jpeg" },
-            { id: 6, name: "VIP билет на русского медвежонка", price: 8000, img: "./IMG_3928.jpeg" },
-            { id: 7, name: "Водный жилет дешево вместо брони", price: 2500, img: "./IMG_3927.jpeg" },
-            { id: 8, name: "Ориг Роликс", price: 100000, img: "./IMG_3926.jpeg" },
-            { id: 9, name: "Кочерга с мангалом алалатулвдаьуллвв 🧊🥶", price: 6000, img: "./IMG_3925.jpeg" },
-            { id: 10, name: "Кофта йцукен", price: 5500, img: "./IMG_3924.jpeg" },
-            { id: 11, name: "Крутая одежда", price: 15000, img: "./IMG_3923.jpeg" }
-        ];
+<section id="snowflake">
+  <div class="wrap">
+    <div class="showcase">
+      <div>
+        <h3>❄ Snowflake</h3>
+        <p>Флагманский продукт SozaiMake. Настоящий снег на рабочем столе — сотни частиц с физикой ветра, без нагрузки на систему. Засыпай рабочее пространство.</p>
+        <div class="feat"><div class="ck">✓</div><div><b>Реалистичная физика</b><span>Ветер, порывы, турбулентность и гравитация частиц</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>Настройка под себя</b><span>Плотность, скорость, сила ветра, размер снежинок</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>Работает с виджетами</b><span>Снег живёт под виджетами — ничего не перекрывает</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>0% CPU в покое</b><span>Оптимизированный рендер на GPU-ускорении</span></div></div>
+      </div>
+      <div class="demo">
+        <canvas id="snowDemo"></canvas>
+        <div class="demo-label">● Живой предпросмотр</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // --- СОСТОЯНИЕ (LocalStorage) ---
-        let state = {
-            user: JSON.parse(localStorage.getItem('pepe_user')) || null,
-            balance: parseInt(localStorage.getItem('pepe_balance')) || 10000,
-            hasCard: localStorage.getItem('pepe_card') === 'true',
-            cardDesign: localStorage.getItem('pepe_card_design') || 'design-1',
-            cardPassword: localStorage.getItem('pepe_card_pass') || '',
-            orders: JSON.parse(localStorage.getItem('pepe_orders')) || [],
-            deposits: JSON.parse(localStorage.getItem('pepe_deposits')) || []
-        };
+<section id="about">
+  <div class="wrap">
+    <div class="head">
+      <h2>Почему SozaiMake</h2>
+      <p>Мы делаем то, чем сами пользуемся каждый день.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ic">🚀</div><h3>Скорость</h3><p>Приложения стартуют мгновенно и почти не расходуют ресурсы. Никаких лагов на рабочем столе.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Стиль ПК</h3><p>Тёмные темы, аккуратная типографика, плавные анимации. Всё выглядит как единая система.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>Гибкость</h3><p>Модульные виджеты — собирай рабочий стол как конструктор. Включай только нужное.</p></div>
+    </div>
+  </div>
+</section>
 
-        let currentProduct = null;
+<section id="cta">
+  <div class="wrap">
+    <div class="ctabox">
+      <h2>Готовы оживить рабочий стол?</h2>
+      <p>Скачай SozaiMake Suite — все виджеты и Snowflake в одном установщике.</p>
+      <div class="cta">
+        <a href="#" class="btn btn-p">Скачать для Windows</a>
+        <a href="#" class="btn btn-g">Посмотреть все приложения</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // --- ИНИЦИАЛИЗАЦИЯ ---
-        function init() {
-            renderProducts();
-            updateUI();
-            renderOrders();
-            setInterval(checkDeposits, 1000); 
-            setInterval(updateOrderStatuses, 5000); 
-        }
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 SozaiMake. Сделано с ❄ для ПК.</div>
+    <div>
+      <a href="#">Telegram</a>
+      <a href="#">GitHub</a>
+      <a href="#">Поддержка</a>
+    </div>
+  </div>
+</footer>
 
-        function saveState() {
-            localStorage.setItem('pepe_user', JSON.stringify(state.user));
-            localStorage.setItem('pepe_balance', state.balance);
-            localStorage.setItem('pepe_card', state.hasCard);
-            localStorage.setItem('pepe_card_design', state.cardDesign);
-            localStorage.setItem('pepe_card_pass', state.cardPassword);
-            localStorage.setItem('pepe_orders', JSON.stringify(state.orders));
-            localStorage.setItem('pepe_deposits', JSON.stringify(state.deposits));
-            updateUI();
-        }
+<script>
+(function(){
+  const cnv = document.getElementById('snow');
+  const ctx = cnv.getContext('2d');
+  let W, H, flakes = [];
 
-        function updateUI() {
-            document.getElementById('balance-display').innerText = `${state.balance} ₽`;
-            document.getElementById('username-display').innerText = state.user ? `Привет, ${state.user}` : 'Войти';
-            
-            if (state.hasCard) {
-                document.getElementById('bank-no-card').style.display = 'none';
-                document.getElementById('bank-has-card').style.display = 'block';
-                document.getElementById('bank-balance').innerText = state.balance;
-                document.getElementById('card-password').value = state.cardPassword;
-                updateCardDesignUI();
-            } else {
-                document.getElementById('bank-no-card').style.display = 'block';
-                document.getElementById('bank-has-card').style.display = 'none';
-            }
-        }
+  function resize(){
+    W = cnv.width = window.innerWidth;
+    H = cnv.height = window.innerHeight;
+  }
 
-        // --- НАВИГАЦИЯ ---
-        function navTo(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(`page-${pageId}`).classList.add('active');
-            
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById(`nav-${pageId}`).classList.add('active');
-            
-            if (pageId === 'bank') updateUI();
-            if (pageId === 'orders') renderOrders();
-        }
+  function makeFlake(){
+    return {
+      x: Math.random()*W,
+      y: Math.random()*H,
+      r: Math.random()*2.4 + 0.6,
+      vx: Math.random()*0.6 - 0.3,
+      vy: Math.random()*1.2 + 0.4,
+      o: Math.random()*0.6 + 0.25,
+      phase: Math.random()*Math.PI*2
+    };
+  }
 
-        // --- МАГАЗИН ---
-        function renderProducts() {
-            const grid = document.getElementById('product-list');
-            grid.innerHTML = products.map(p => `
-                <div class="product-card">
-                    <img src="${p.img}" class="product-img" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
-                    <div class="product-title">${p.name}</div>
-                    <div class="product-price">${p.price} ₽</div>
-                    <button class="btn" onclick="openCheckout(${p.id})">Купить</button>
-                </div>
-            `).join('');
-        }
+  function init(){
+    resize();
+    const count = Math.min(240, Math.floor(W*H/9000));
+    flakes = Array.from({length: count}, makeFlake);
+  }
 
-        // --- АВТОРИЗАЦИЯ ---
-        function openAuth() {
-            if (!state.user) {
-                document.getElementById('auth-modal').style.display = 'flex';
-            } else {
-                if(confirm("Выйти из аккаунта?")) {
-                    state.user = null;
-                    saveState();
-                }
-            }
-        }
+  let t = 0;
+  function loop(){
+    t += 0.01;
+    ctx.clearRect(0,0,W,H);
+    // ветер: порывы
+    const wind = Math.sin(t*0.7)*0.9 + Math.sin(t*2.3)*0.35;
+    for(const f of flakes){
+      f.phase += 0.02;
+      f.x += f.vx + wind + Math.sin(f.phase)*0.5;
+      f.y += f.vy;
+      if(f.y > H){ f.y = -5; f.x = Math.random()*W; }
+      if(f.x > W+10) f.x = -10;
+      if(f.x < -10) f.x = W+10;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(200,225,255,'+f.o+')';
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
 
-        function login() {
-            const name = document.getElementById('auth-username').value;
-            if (name) {
-                state.user = name;
-                saveState();
-                closeModal('auth-modal');
-            } else {
-                alert("Введите имя!");
-            }
-        }
+  window.addEventListener('resize', init);
+  init();
+  loop();
 
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
+  // Второй canvas — предпросмотр Snowflake
+  const dc = document.getElementById('snowDemo');
+  if(dc){
+    const dctx = dc.getContext('2d');
+    let dW, dH, df = [], dt = 0;
+    function dresize(){
+      const r = dc.getBoundingClientRect();
+      dW = dc.width = r.width * devicePixelRatio;
+      dH = dc.height = r.height * devicePixelRatio;
+      dctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+      dW = r.width; dH = r.height;
+      const n = Math.min(160, Math.floor(dW*dH/2600));
+      df = Array.from({length:n}, ()=>({
+        x: Math.random()*dW, y: Math.random()*dH,
+        r: Math.random()*2+0.7, vx: Math.random()*0.5-0.25,
+        vy: Math.random()*1+0.5, o: Math.random()*0.7+0.3,
+        ph: Math.random()*Math.PI*2
+      }));
+    }
+    function dloop(){
+      dt += 0.012;
+      dctx.clearRect(0,0,dW,dH);
+      const w = Math.sin(dt*0.8)*1.1 + Math.sin(dt*2.6)*0.4;
+      for(const f of df){
+        f.ph += 0.025;
+        f.x += f.vx + w + Math.sin(f.ph)*0.6;
+        f.y += f.vy;
+        if(f.y > dH){ f.y=-5; f.x=Math.random()*dW; }
+        if(f.x > dW+10) f.x=-10;
+        if(f.x < -10) f.x=dW+10;
+        dctx.beginPath();
+        dctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        dctx.fillStyle='rgba(200,225,255,'+f.o+')';
+        dctx.fill();
+      }
+      requestAnimationFrame(dloop);
+    }
+    new ResizeObserver(dresize).observe(dc);
+    dresize(); dloop();
+  }
 
-        // --- ОФОРМЛЕНИЕ ЗАКАЗА ---
-        function openCheckout(productId) {
-            if (!state.user) {
-                alert("Пожалуйста, войдите в аккаунт для заказа.");
-                openAuth();
-                return;
-            }
-            currentProduct = products.find(p => p.id === productId);
-            document.getElementById('checkout-product-name').innerText = currentProduct.name;
-            
-            let finalPrice = currentProduct.price;
-            if (state.hasCard) finalPrice = Math.floor(finalPrice * 0.95);
-            
-            document.getElementById('checkout-price').innerText = `${finalPrice} ₽ ${state.hasCard ? '(Скидка 5% по карте)' : ''}`;
-            document.getElementById('checkout-modal').style.display = 'flex';
-        }
-
-        function togglePaymentFields() {
-            const method = document.getElementById('payment-method').value;
-            document.getElementById('fake-card-payment-fields').style.display = method === 'fake_card' ? 'block' : 'none';
-        }
-
-        function confirmOrder() {
-            const address = document.getElementById('checkout-address').value;
-            const method = document.getElementById('payment-method').value;
-            
-            if (!address) { alert("Введите адрес доставки!"); return; }
-
-            let finalPrice = currentProduct.price;
-            if (state.hasCard && method === 'bank') finalPrice = Math.floor(finalPrice * 0.95);
-
-            if (method === 'balance' || method === 'bank') {
-                if (state.balance < finalPrice) { alert("Недостаточно средств на балансе/карте!"); return; }
-                state.balance -= finalPrice;
-            } else if (method === 'fake_card') {
-                const cNum = document.getElementById('pay-card-num').value;
-                if (cNum.length < 16) { alert("Введите корректный номер карты (16 цифр)!"); return; }
-            }
-
-            const order = {
-                id: 'ORD-' + Math.floor(Math.random() * 90000 + 10000),
-                productName: currentProduct.name,
-                price: finalPrice,
-                address: address,
-                status: 'Собирается',
-                date: new Date().toLocaleString(),
-                timeCreated: Date.now()
-            };
-
-            state.orders.push(order);
-            saveState();
-            closeModal('checkout-modal');
-            alert("Заказ успешно оформлен! Деньги списаны. Ожидайте доставку 2-5 минут (для теста быстрее).");
-            navTo('orders');
-        }
-
-        // --- ЗАКАЗЫ ---
-        function renderOrders() {
-            const list = document.getElementById('orders-list');
-            if (state.orders.length === 0) {
-                list.innerHTML = '<p>У вас пока нет заказов. Купите что-нибудь в магазине!</p>';
-                return;
-            }
-            
-            const sorted = [...state.orders].reverse();
-            
-            list.innerHTML = sorted.map(o => `
-                <div class="order-item">
-                    <h3>Заказ ${o.id} <span class="status-badge ${o.status === 'Получен' ? 'completed' : ''}">${o.status}</span></h3>
-                    <p><b>Товар:</b> ${o.productName}</p>
-                    <p><b>Сумма:</b> ${o.price} ₽</p>
-                    <p><b>Адрес:</b> ${o.address}</p>
-                    <p><b>Дата:</b> ${o.date}</p>
-                    ${o.status === 'В пункте выдачи' ? `<button class="btn" style="width:auto; margin-top:10px;" onclick="pickupOrder('${o.id}')">Забрать заказ</button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function updateOrderStatuses() {
-            let changed = false;
-            state.orders.forEach(o => {
-                const secondsPassed = (Date.now() - o.timeCreated) / 1000;
-                
-                if (secondsPassed > 10 && o.status === 'Собирается') {
-                    o.status = 'В пути'; changed = true;
-                } else if (secondsPassed > 20 && o.status === 'В пути') {
-                    o.status = 'В пункте выдачи'; changed = true;
-                }
-            });
-            if (changed) {
-                saveState();
-                renderOrders();
-            }
-        }
-
-        function pickupOrder(id) {
-            const order = state.orders.find(o => o.id === id);
-            if(order) {
-                order.status = 'Получен';
-                saveState();
-                renderOrders();
-                alert("Заказ получен! Теперь его можно выгодно продать в PepeРесейл.");
-            }
-        }
-
-        // --- PEPEБАНК ---
-        function createBankCard() {
-            if (!state.user) { alert("Сначала войдите в аккаунт!"); openAuth(); return; }
-            state.hasCard = true;
-            saveState();
-            alert("Карта PepeБанк успешно оформлена! Скидка 5% активирована.");
-        }
-
-        function switchBankTab(tab) {
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-            document.getElementById(`bank-tab-${tab}`).classList.add('active');
-            document.getElementById(`tab-btn-${tab}`).classList.add('active');
-        }
-
-        function saveCardPassword() {
-            state.cardPassword = document.getElementById('card-password').value;
-            saveState();
-            alert("Пароль сохранен!");
-        }
-
-        function depositMoney() {
-            const amount = parseInt(document.getElementById('deposit-amount').value);
-            const cardNum = document.getElementById('fake-card-number').value;
-            const date = document.getElementById('fake-card-date').value;
-            const cvc = document.getElementById('fake-card-cvc').value;
-
-            if (!amount || amount <= 0) { alert("Введите сумму!"); return; }
-            if (cardNum.length < 16 || date.length < 5 || cvc.length < 3) { alert("Введите корректные данные выдуманной карты!"); return; }
-
-            state.balance += amount;
-            saveState();
-            alert(`Баланс успешно пополнен на ${amount} ₽ с карты *${cardNum.slice(-4)}`);
-            document.getElementById('deposit-amount').value = '';
-            document.getElementById('fake-card-number').value = '';
-        }
-
-        function selectDesign(design) {
-            state.cardDesign = design;
-            saveState();
-            updateCardDesignUI();
-        }
-
-        function updateCardDesignUI() {
-            document.querySelectorAll('.card-design').forEach(el => el.classList.remove('selected'));
-            const el = document.querySelector(`.${state.cardDesign}`);
-            if(el) el.classList.add('selected');
-        }
-
-        // --- ВКЛАДЫ ---
-        function makeDeposit() {
-            const amount = parseInt(document.getElementById('invest-amount').value);
-            if (!amount || amount <= 0) { alert("Введите сумму!"); return; }
-            if (state.balance < amount) { alert("Недостаточно средств на балансе!"); return; }
-
-            state.balance -= amount;
-            const deposit = {
-                id: Date.now(),
-                amount: amount,
-                endTime: Date.now() + (10 * 60 * 1000) // 10 минут
-            };
-            state.deposits.push(deposit);
-            saveState();
-            renderDeposits();
-            alert("Вклад оформлен! Ожидайте 10 минут реального времени.");
-        }
-
-        function checkDeposits() {
-            let changed = false;
-            const now = Date.now();
-            state.deposits = state.deposits.filter(d => {
-                if (now >= d.endTime) {
-                    state.balance += Math.floor(d.amount * 1.1);
-                    changed = true;
-                    alert(`Вклад на ${d.amount} ₽ завершен! Начислено ${Math.floor(d.amount * 1.1)} ₽`);
-                    return false;
-                }
-                return true;
-            });
-            if (changed) saveState();
-            renderDeposits();
-        }
-
-        function renderDeposits() {
-            const container = document.getElementById('active-deposits');
-            if (!container) return;
-            if (state.deposits.length === 0) {
-                container.innerHTML = '<p>Нет активных вкладов.</p>';
-                return;
-            }
-            container.innerHTML = state.deposits.map(d => {
-                const timeLeft = Math.max(0, Math.floor((d.endTime - Date.now()) / 1000));
-                const min = Math.floor(timeLeft / 60);
-                const sec = timeLeft % 60;
-                return `<div style="background: #2b2d2f; padding: 10px; margin-bottom:5px; border-radius:5px; border-left: 4px solid var(--accent-green);">
-                    Вклад: <b>${d.amount} ₽</b> | Осталось: <b>${min} мин. ${sec} сек.</b>
-                </div>`;
-            }).join('');
-        }
-
-        // --- РЕСЕЙЛ ---
-        function resellItem() {
-            const orderId = document.getElementById('resell-order-id').value.toUpperCase().trim();
-            const price = parseInt(document.getElementById('resell-price').value);
-            
-            const order = state.orders.find(o => o.id === orderId && o.status === 'Получен');
-            if (!order) { alert("Заказ не найден или вы его еще не получили!"); return; }
-            if (!price || price <= 0) { alert("Введите адекватную цену!"); return; }
-
-            state.balance += price;
-            state.orders = state.orders.filter(o => o.id !== orderId);
-            saveState();
-            renderOrders();
-            alert(`Товар "${order.productName}" продан за ${price} ₽! Деньги зачислены на баланс.`);
-            document.getElementById('resell-order-id').value = '';
-            document.getElementById('resell-price').value = '';
-        }
-
-        // Запуск приложения
-        init();
-    </script>
+  // Курсорный спотлайт на карточках
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove', e=>{
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX-r.left)+'px');
+      c.style.setProperty('--my', (e.clientY-r.top)+'px');
+    });
+  });
+})();
+</script>
 </body>
 </html>

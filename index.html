@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SozaiMake — приложения для рабочего стола</title>
+<title>SozaiMake — небольшие приложения для рабочего стола</title>
 <style>
   :root{
     --bg:#070a12; --card:#0e1422; --line:#1c2538;
@@ -63,7 +63,7 @@
   .head h2{font-size:clamp(26px,4vw,40px);letter-spacing:-1.2px;margin-bottom:12px}
   .head p{color:var(--dim);max-width:500px;margin:0 auto;font-size:15.5px;line-height:1.6}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
     padding:24px;transition:.25s;position:relative;overflow:hidden}
   .card::before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
@@ -137,20 +137,20 @@
   <div class="wrap nav-in">
     <div class="logo"><span class="dot">❄</span>Sozai<b>Make</b></div>
     <div class="nav-links">
-      <a href="#widgets">Виджеты</a>
+      <a href="#widgets">Приложения</a>
       <a href="#snowflake">Snowflake</a>
       <a href="#install">Установка</a>
     </div>
-    <a href="https://github.com/tapcore-space/SozaiMake/raw/main/Snowflake_source.zip" class="btn btn-p">Скачать</a>
+    <a href="Snowflake_source.zip" download class="btn btn-p">Скачать</a>
   </div>
 </nav>
 
 <header class="wrap">
   <div class="pill"><span class="live"></span>Snowflake — открытая версия</div>
-  <h1>Приложения, которые<br>делают <span>ПК уютнее</span></h1>
-  <p class="sub">SozaiMake — небольшая студия десктопных приложений для Windows. Делаем виджеты, живые обои и эффекты рабочего стола. Без лишнего шума и лагов.</p>
+  <h1>Небольшие приложения,<br>которые делают <span>ПК уютнее</span></h1>
+  <p class="sub">SozaiMake — небольшая студия для Windows. Делаем виджеты нагрузки, музыки, снег на рабочем столе и аккуратные настройки. Без лишнего шума и лагов.</p>
   <div class="cta">
-    <a href="https://github.com/tapcore-space/SozaiMake/raw/main/Snowflake_source.zip" class="btn btn-p">Скачать Snowflake (ZIP)</a>
+    <a href="Snowflake_source.zip" download class="btn btn-p">Скачать Snowflake (ZIP)</a>
     <a href="#snowflake" class="btn btn-g">Что внутри</a>
   </div>
 </header>
@@ -166,16 +166,15 @@
 <section id="widgets">
   <div class="wrap">
     <div class="head">
-      <h2>Виджеты для рабочего стола</h2>
-      <p>Ставишь на стол — и он оживает. Перетаскивай, настраивай, включай только нужное.</p>
+      <h2>Что есть в SozaiMake</h2>
+      <p>Только нужное: нагрузка, музыка, снег, ветер и настройки. Маленькие приложения, которые не мешают работать.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ic">🕐</div><h3>Часы и дата</h3><p>Минималистичные и футуристичные циферблаты с плавной анимацией секундной стрелки.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">🌡️</div><h3>Монитор системы</h3><p>CPU, GPU, RAM, температура — в реальном времени, с графиками и без лишних цифр.</p><span class="tag">Pro</span></div>
-      <div class="card"><div class="ic">🎵</div><h3>Медиа-плеер</h3><p>Spotify, Яндекс Музыка и локальные файлы. Обложка, прогресс, управление с рабочего стола.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">📅</div><h3>Календарь</h3><p>События, дедлайны и напоминания в аккуратном виджете, который не мешает.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">⏱️</div><h3>Помодоро-таймер</h3><p>Фокус-режим с плавным таймером и звуковым сигналом. Работает поверх всех окон.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">⚡</div><h3>Лаунчер</h3><p>Быстрый доступ к программам и папкам. Сетка иконок с поиском по клавише.</p><span class="tag">Beta</span></div>
+      <div class="card"><div class="ic">🌡️</div><h3>Виджет нагрузки</h3><p>CPU, RAM, GPU и температура в реальном времени. Компактный виджет, который не отвлекает.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">🎵</div><h3>Виджет музыки</h3><p>Обложка, прогресс и управление плеером прямо с рабочего стола. Поддержка популярных сервисов и локальных файлов.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">❄️</div><h3>Снег</h3><p>Живой снег на рабочем столе: частицы, гравитация и плавная анимация. Работает под виджетами.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">🌬️</div><h3>Сдув снега</h3><p>Ветер и порывы, которые сдувают снежинки в сторону. Настраивается сила и направление.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">⚙️</div><h3>Настройки</h3><p>Небольшие настройки под себя: плотность снега, скорость, виджеты и поведение на рабочем столе.</p><span class="tag">Live</span></div>
     </div>
   </div>
 </section>
@@ -185,11 +184,11 @@
     <div class="showcase">
       <div>
         <h3>❄ Snowflake</h3>
-        <p>Флагманский продукт SozaiMake. Настоящий снег на рабочем столе — частицы с физикой ветра, без нагрузки на систему. Работает под виджетами и не перекрывает их.</p>
-        <div class="feat"><div class="ck">✓</div><div><b>Реалистичная физика</b><span>Ветер, порывы и турбулентность частиц</span></div></div>
-        <div class="feat"><div class="ck">✓</div><div><b>Настройка под себя</b><span>Плотность, скорость, сила ветра, размер снежинок</span></div></div>
-        <div class="feat"><div class="ck">✓</div><div><b>Работает с виджетами</b><span>Снег живёт под виджетами — ничего не перекрывает</span></div></div>
-        <div class="feat"><div class="ck">✓</div><div><b>Экономично</b><span>Оптимизированный рендер, минимальная нагрузка</span></div></div>
+        <p>Снег на рабочем столе с физикой ветра. Снежинки падают, а ветер сдувает их в сторону. Всё работает поверх обоев и под виджетами.</p>
+        <div class="feat"><div class="ck">✓</div><div><b>Снег и сдув</b><span>Порывы ветра, турбулентность и плавное движение</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>Виджет нагрузки</b><span>CPU, RAM, GPU в реальном времени</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>Музыка</b><span>Обложка, прогресс и управление с рабочего стола</span></div></div>
+        <div class="feat"><div class="ck">✓</div><div><b>Настройки</b><span>Плотность снега, скорость, сила ветра и виджеты</span></div></div>
       </div>
       <div class="demo">
         <canvas id="snowDemo"></canvas>
@@ -203,21 +202,21 @@
   <div class="wrap">
     <div class="head">
       <h2>Установка</h2>
-      <p>Всё просто. Архив содержит исходники и README с подробной инструкцией.</p>
+      <p>Скачай архив и распакуй. Внутри — исходники и README с инструкцией.</p>
     </div>
     <div class="install">
       <h3>Как установить Snowflake на Windows 10/11</h3>
       <p>Кратко — ниже. Полная инструкция лежит внутри архива в файле <b>README.md</b>.</p>
       <div class="steps">
-        <div class="step"><div class="n">1</div><div><b>Скачай архив</b><span>Нажми «Скачать Snowflake (ZIP)» — начнётся загрузка Snowflake_source.zip.</span></div></div>
+        <div class="step"><div class="n">1</div><div><b>Нажми «Скачать»</b><span>Начнётся загрузка файла Snowflake_source.zip прямо с сайта.</span></div></div>
         <div class="step"><div class="n">2</div><div><b>Распакуй архив</b><span>Правой кнопкой → «Извлечь всё…» в любую удобную папку.</span></div></div>
-        <div class="step"><div class="n">3</div><div><b>Открой README.md</b><span>Внутри архива есть файл README.md — там пошаговая инструкция по установке и запуску на Windows 10/11.</span></div></div>
+        <div class="step"><div class="n">3</div><div><b>Открой README.md</b><span>Внутри архива есть README.md — там пошаговая инструкция по установке и запуску на Windows 10/11.</span></div></div>
         <div class="step"><div class="n">4</div><div><b>Следуй инструкции</b><span>Выполни шаги из README — и Snowflake появится на рабочем столе.</span></div></div>
       </div>
       <div class="note">⚠ Важно: сначала распакуй архив. Не запускай файлы прямо из ZIP-просмотрщика — иначе установка может не сработать.</div>
       <div class="cta" style="justify-content:flex-start">
-        <a href="https://github.com/tapcore-space/SozaiMake/raw/main/Snowflake_source.zip" class="btn btn-p">Скачать Snowflake_source.zip</a>
-        <a href="https://github.com/tapcore-space/SozaiMake" class="btn btn-g" target="_blank" rel="noopener">Открыть репозиторий</a>
+        <a href="Snowflake_source.zip" download class="btn btn-p">Скачать Snowflake_source.zip</a>
+        <a href="#widgets" class="btn btn-g">Что внутри</a>
       </div>
     </div>
   </div>
@@ -232,7 +231,7 @@
     <div class="grid">
       <div class="card"><div class="ic">🚀</div><h3>Скорость</h3><p>Приложения стартуют мгновенно и почти не расходуют ресурсы. Никаких лагов на рабочем столе.</p></div>
       <div class="card"><div class="ic">🎨</div><h3>Стиль ПК</h3><p>Тёмные темы, аккуратная типографика, плавные анимации. Всё выглядит как единая система.</p></div>
-      <div class="card"><div class="ic">🧩</div><h3>Гибкость</h3><p>Модульные виджеты — собирай рабочий стол как конструктор. Включай только нужное.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>Простота</h3><p>Маленькие приложения без лишних функций. Включаешь только то, что нужно.</p></div>
     </div>
   </div>
 </section>
@@ -243,8 +242,8 @@
       <h2>Готовы оживить рабочий стол?</h2>
       <p>Скачай Snowflake — архив с исходниками и README. Инструкция по установке на Windows 10/11 внутри.</p>
       <div class="cta">
-        <a href="https://github.com/tapcore-space/SozaiMake/raw/main/Snowflake_source.zip" class="btn btn-p">Скачать Snowflake (ZIP)</a>
-        <a href="https://github.com/tapcore-space/SozaiMake" class="btn btn-g" target="_blank" rel="noopener">GitHub</a>
+        <a href="Snowflake_source.zip" download class="btn btn-p">Скачать Snowflake (ZIP)</a>
+        <a href="https://github.com/tapcore-space" class="btn btn-g" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
@@ -254,8 +253,8 @@
   <div class="wrap foot-in">
     <div>© 2026 SozaiMake · TAPCORE.space</div>
     <div>
-      <a href="https://github.com/tapcore-space/SozaiMake" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/tapcore-space/SozaiMake#readme" target="_blank" rel="noopener">README</a>
+      <a href="https://github.com/tapcore-space" target="_blank" rel="noopener">GitHub</a>
+      <a href="#install">Установка</a>
     </div>
   </div>
 </footer>
